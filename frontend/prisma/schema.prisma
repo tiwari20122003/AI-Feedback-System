@@ -1,0 +1,21 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Submission {
+  id                 String   @id @default(cuid())
+  userRating         Int
+  userReview         String
+  aiUserResponse     String
+  aiSummary          String
+  aiRecommendedAction String
+  llmStatus          String
+  errorMessage       String?
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+}
